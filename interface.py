@@ -1,4 +1,5 @@
 import tkinter as tk
+import customtkinter as ctk
 import pandas as pd
 
 from game import train_ai, read_propositions, compare, VARIABLES, TARGET
@@ -66,11 +67,59 @@ entry = tk.Entry(
     bg="#181d27",
     fg="white",
     insertbackground="white",
-    relief="flat",
-    highlightcolor="#b9f45c"
+    relief="flat"
 )
 
 entry.pack(pady=15, ipady=10)
-text = entry.get()
+
+result = tk.Label(
+    window,
+    text="",
+    font=("Helvetica", 18),
+    bg="#0d1017",
+    fg="white"
+)
+
+result.pack(pady=15)
+
+def validate():
+    proposition = read_propositions(entry.get())
+
+    if proposition is None:
+        result.config(text="Saisie invalide")
+        return
+
+    car_data = pd.DataFrame([car[VARIABLES]])
+    proposition_ai = modele.predict(car_data)[0]
+    real_value = car[TARGET]
+
+    winner = compare(
+        proposition,
+        proposition_ai,
+        real_value
+    )
+
+    result.config(
+        text=f"IA : {proposition_ai:.2f} L\n"
+             f"Réalité : {real_value:.2f} L\n"
+             f"Gagnant : {winner}"
+    )
+
+button = ctk.CTkButton(
+    window,
+    text="DÉFIER L'IA",
+    font=("Helvetica", 16, "bold"),
+    fg_color="#b9f45c",
+    text_color="#0d1017",
+    hover_color="#9fd644",
+    corner_radius=12,
+    width=280,
+    height=50,
+    command=validate
+)
+
+button.pack(pady=15)
+
+button.pack(pady=15, ipadx=30, ipady=10)
 
 window.mainloop()

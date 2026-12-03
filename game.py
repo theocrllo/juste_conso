@@ -6,7 +6,7 @@ VARIABLES = ["weight", "horsepower", "cylinders"]
 TARGET = "conso_l100km"
 
 
-def train_ai(path="cars.csv"):
+def train_ai(path="juste_conso/cars.csv"):
     cars = pd.read_csv(path)
 
     cars["weight"] = cars["weight"] * 0.453592
